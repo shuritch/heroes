@@ -1,0 +1,81 @@
+import { bufferName, roadName, BUFFER_CITY_GUARD } from '../constants.js';
+import { GUARDED_TREASURE_BUFFER, GUARDED_TREASURE_PA_BUFFER, UNGUARDED_TREASURE_BUFFER, UNGUARDED_TREASURE_PA_BUFFER } from '../constants.js';
+
+export const generateBuffer = (firstPlayerIndex, secondPlayerIndex) => ({
+  name: bufferName(`${firstPlayerIndex}${secondPlayerIndex}`),
+  size: 1.25,
+  layout: 'zone_layout_buffer',
+  zoneBiome: { type: 'FromList', args: ['Grass', 'Snow', 'Lava', 'Deathland', 'Dirt'] },
+  contentBiome: { type: 'FromList', args: ['Grass', 'Snow', 'Lava', 'Deathland', 'Dirt'] },
+  metaObjectsBiome: { type: 'FromList', args: ['Grass', 'Snow', 'Lava', 'Deathland', 'Dirt'] },
+  crossroadsPosition: 0.5,
+
+  guardCutoffValue: 1500,
+  guardRandomization: 0.05,
+  guardMultiplier: 1.2,
+  guardWeeklyIncrement: 0.2,
+  guardReactionDistribution: [2, 2, 1, 1, 0, 0],
+  diplomacyModifier: -0.5,
+
+  guardedContentPool: [
+    'classic_template_pool_random_t3_item',
+    'classic_template_pool_random_t3_hire',
+    'classic_template_pool_random_t3_unit_bank',
+    'classic_template_pool_random_t3_res_bank',
+    'classic_template_pool_random_t3_stat',
+    'classic_template_pool_random_t3_magic',
+    'classic_template_pool_random_t4_item',
+    'classic_template_pool_random_t4_pandora',
+    'classic_template_pool_random_t4_hire',
+    'classic_template_pool_random_t4_unit_bank',
+    'classic_template_pool_random_t4_res_bank',
+    'classic_template_pool_random_t4_stat',
+    'classic_template_pool_random_t4_magic',
+    'classic_template_pool_random_t2_pandora',
+  ],
+  unguardedContentPool: [
+    'classic_template_pool_random_unguarded_t3_item',
+    'classic_template_pool_random_unguarded_t3_hire',
+    'classic_template_pool_random_unguarded_t3_unit_bank',
+    'classic_template_pool_random_unguarded_t3_res_bank',
+    'classic_template_pool_random_unguarded_t3_stat',
+    'classic_template_pool_random_unguarded_t3_magic',
+    'classic_template_pool_random_unguarded_t4_item',
+    'classic_template_pool_random_unguarded_t4_pandora',
+    'classic_template_pool_random_unguarded_t4_hire',
+    'classic_template_pool_random_unguarded_t4_unit_bank',
+    'classic_template_pool_random_unguarded_t4_res_bank',
+    'classic_template_pool_random_unguarded_t4_stat',
+    'classic_template_pool_random_unguarded_t4_magic',
+    'classic_template_pool_random_unguarded_t2_pandora',
+  ],
+
+  resourcesContentPool: ['content_pool_general_resources_start_zone_medium'],
+  mandatoryContent: ['mandatory_buffer'],
+  contentCountLimits: ['content_limits_buffer'],
+  guardedContentValue: GUARDED_TREASURE_BUFFER,
+  guardedContentValuePerArea: GUARDED_TREASURE_PA_BUFFER,
+  unguardedContentValue: UNGUARDED_TREASURE_BUFFER,
+  unguardedContentValuePerArea: UNGUARDED_TREASURE_PA_BUFFER,
+  resourcesValue: 12500,
+  resourcesValuePerArea: 0,
+
+  mainObjects: [
+    {
+      type: 'City',
+      guardChance: 1,
+      guardValue: BUFFER_CITY_GUARD,
+      guardWeeklyIncrement: 0.2,
+      buildingsConstructionSid: 'rich_buildings_construction',
+      faction: { type: 'FromList', args: [] },
+      placement: 'Center',
+    },
+  ],
+
+  roads: [
+    // { from: { type: 'MainObject', args: ['0'] }, to: { type: 'MandatoryContent', args: ['name_remote_foothold_1'] } },
+    { from: { type: 'MainObject', args: ['0'] }, to: { type: 'Connection', args: [roadName(firstPlayerIndex)] } },
+    { from: { type: 'MainObject', args: ['0'] }, to: { type: 'Connection', args: [roadName(secondPlayerIndex)] } },
+    { from: { type: 'MainObject', args: ['0'] }, to: { type: 'Connection', args: [roadName(`${firstPlayerIndex}${secondPlayerIndex}`)] } },
+  ],
+});
