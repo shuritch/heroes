@@ -9,7 +9,7 @@ import { zoneLayouts } from './schema/layouts.js';
 import { generateHub } from './generators/hub.js';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { roadName, bufferName, spawnName } from './constants.js';
+import { roadName, bufferName, spawnName, ROAD_TO_HUB_WITH_PORTAL_GUARD } from './constants.js';
 import { ROAD_TO_BUFFER_GUARD, HUB_NAME, PLAYERS_COUNT, SIDES_ENABLED, ROAD_TO_HUB_GUARD, ROAD_TO_SIDE_GUARD } from './constants.js';
 
 const zones = [];
@@ -58,7 +58,7 @@ if (SIDES_ENABLED && PLAYERS_COUNT === 8) {
 
     if (!side) {
       side = generateSide(firstPlayerGroup, secondPlayerGroup);
-      const roadToHub = generateConnection(roadIndex, side.name, HUB_NAME, 'Portal', ROAD_TO_HUB_GUARD, 0.2);
+      const roadToHub = generateConnection(roadIndex, side.name, HUB_NAME, 'Portal', ROAD_TO_HUB_WITH_PORTAL_GUARD, 0.2);
       connections.push(roadToHub);
       sides[roadIndex] = side;
       zones.push(side);
