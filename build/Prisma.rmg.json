@@ -141,6 +141,43 @@
           1
         ]
       }
+    },
+    {
+      "name": "zone_layout_side",
+      "obstaclesFill": 0.36,
+      "obstaclesFillVoid": 0.36,
+      "lakesFill": 0.3,
+      "elevationClusterScale": 0.16,
+      "roadClusterArea": 160,
+      "guardedEncounterResourceFractions": {
+        "countBounds": [],
+        "fractions": [
+          0.66
+        ]
+      },
+      "elevationModes": [
+        {
+          "weight": 2,
+          "minElevatedFraction": 0.2,
+          "maxElevatedFraction": 0.4
+        },
+        {
+          "weight": 1,
+          "minElevatedFraction": 0.6,
+          "maxElevatedFraction": 0.8
+        }
+      ],
+      "ambientPickupDistribution": {
+        "repulsion": 1,
+        "noise": 0.3,
+        "roadAttraction": 0.5,
+        "obstacleAttraction": 0,
+        "groupSizeWeights": [
+          4,
+          1,
+          1
+        ]
+      }
     }
   ],
   "contentCountLimits": [
@@ -185,6 +222,10 @@
         },
         {
           "sid": "mysterious_stone",
+          "maxCount": 0
+        },
+        {
+          "sid": "gardener",
           "maxCount": 1
         },
         {
@@ -198,6 +239,10 @@
         {
           "sid": "crystal_trail",
           "maxCount": 1
+        },
+        {
+          "sid": "black_tower",
+          "maxCount": 4
         },
         {
           "sid": "tear_of_truth",
@@ -221,6 +266,10 @@
         },
         {
           "sid": "market",
+          "maxCount": 0
+        },
+        {
+          "sid": "tavern",
           "maxCount": 0
         },
         {
@@ -438,6 +487,27 @@
           ]
         },
         {
+          "sid": "black_tower"
+        },
+        {
+          "sid": "black_tower"
+        },
+        {
+          "sid": "fountain",
+          "rules": [
+            {
+              "type": "Crossroads",
+              "args": [],
+              "targetMin": 0.1,
+              "targetMax": 0.2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "sid": "remote_foothold"
+        },
+        {
           "sid": "watchtower",
           "road": false,
           "rules": [
@@ -517,11 +587,6 @@
     {
       "name": "mandatory_buffer",
       "content": [
-        {
-          "includeLists": [
-            "content_list_building_random_hires_high_tier"
-          ]
-        },
         {
           "includeLists": [
             "content_list_building_random_hires_high_tier"
@@ -732,11 +797,11 @@
           "guardMultiplier": 1,
           "guardWeeklyIncrement": 0.2,
           "guardReactionDistribution": [
-            60,
-            20,
-            10,
-            10,
+            3,
             2,
+            1,
+            0,
+            0,
             0
           ],
           "diplomacyModifier": 0,
@@ -747,7 +812,6 @@
             "classic_template_pool_random_t2_stat",
             "classic_template_pool_random_t2_magic",
             "classic_template_pool_random_t3_item",
-            "classic_template_pool_random_t3_res_bank",
             "classic_template_pool_random_t3_stat",
             "classic_template_pool_random_t3_hire"
           ],
@@ -758,7 +822,6 @@
             "classic_template_pool_random_unguarded_t2_stat",
             "classic_template_pool_random_unguarded_t2_magic",
             "classic_template_pool_random_unguarded_t3_item",
-            "classic_template_pool_random_unguarded_t3_res_bank",
             "classic_template_pool_random_unguarded_t3_stat",
             "classic_template_pool_random_unguarded_t3_magic",
             "classic_template_pool_random_unguarded_t3_hire"
@@ -793,8 +856,8 @@
                 ]
               },
               "guardChance": 1,
-              "guardValue": 30000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 10000,
+              "guardWeeklyIncrement": 0.1,
               "buildingsConstructionSid": "poor_buildings_construction",
               "placement": "Uniform"
             }
@@ -808,23 +871,9 @@
                 ]
               },
               "to": {
-                "type": "MainObject",
+                "type": "MandatoryContent",
                 "args": [
-                  "1"
-                ]
-              }
-            },
-            {
-              "from": {
-                "type": "MainObject",
-                "args": [
-                  "1"
-                ]
-              },
-              "to": {
-                "type": "Connection",
-                "args": [
-                  "ROAD-1"
+                  "name_remote_foothold_1"
                 ]
               }
             },
@@ -836,9 +885,23 @@
                 ]
               },
               "to": {
-                "type": "MandatoryContent",
+                "type": "MainObject",
                 "args": [
-                  "name_remote_foothold_1"
+                  "1"
+                ]
+              }
+            },
+            {
+              "from": {
+                "type": "MainObject",
+                "args": [
+                  "0"
+                ]
+              },
+              "to": {
+                "type": "Connection",
+                "args": [
+                  "ROAD-1"
                 ]
               }
             }
@@ -943,8 +1006,8 @@
             {
               "type": "City",
               "guardChance": 1,
-              "guardValue": 75000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 30000,
+              "guardWeeklyIncrement": 0.15,
               "buildingsConstructionSid": "rich_buildings_construction",
               "faction": {
                 "type": "FromList",
@@ -1026,11 +1089,11 @@
           "guardMultiplier": 1,
           "guardWeeklyIncrement": 0.2,
           "guardReactionDistribution": [
-            60,
-            20,
-            10,
-            10,
+            3,
             2,
+            1,
+            0,
+            0,
             0
           ],
           "diplomacyModifier": 0,
@@ -1041,7 +1104,6 @@
             "classic_template_pool_random_t2_stat",
             "classic_template_pool_random_t2_magic",
             "classic_template_pool_random_t3_item",
-            "classic_template_pool_random_t3_res_bank",
             "classic_template_pool_random_t3_stat",
             "classic_template_pool_random_t3_hire"
           ],
@@ -1052,7 +1114,6 @@
             "classic_template_pool_random_unguarded_t2_stat",
             "classic_template_pool_random_unguarded_t2_magic",
             "classic_template_pool_random_unguarded_t3_item",
-            "classic_template_pool_random_unguarded_t3_res_bank",
             "classic_template_pool_random_unguarded_t3_stat",
             "classic_template_pool_random_unguarded_t3_magic",
             "classic_template_pool_random_unguarded_t3_hire"
@@ -1087,8 +1148,8 @@
                 ]
               },
               "guardChance": 1,
-              "guardValue": 30000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 10000,
+              "guardWeeklyIncrement": 0.1,
               "buildingsConstructionSid": "poor_buildings_construction",
               "placement": "Uniform"
             }
@@ -1102,23 +1163,9 @@
                 ]
               },
               "to": {
-                "type": "MainObject",
+                "type": "MandatoryContent",
                 "args": [
-                  "1"
-                ]
-              }
-            },
-            {
-              "from": {
-                "type": "MainObject",
-                "args": [
-                  "1"
-                ]
-              },
-              "to": {
-                "type": "Connection",
-                "args": [
-                  "ROAD-2"
+                  "name_remote_foothold_1"
                 ]
               }
             },
@@ -1130,9 +1177,23 @@
                 ]
               },
               "to": {
-                "type": "MandatoryContent",
+                "type": "MainObject",
                 "args": [
-                  "name_remote_foothold_1"
+                  "1"
+                ]
+              }
+            },
+            {
+              "from": {
+                "type": "MainObject",
+                "args": [
+                  "0"
+                ]
+              },
+              "to": {
+                "type": "Connection",
+                "args": [
+                  "ROAD-2"
                 ]
               }
             }
@@ -1166,11 +1227,11 @@
           "guardMultiplier": 1,
           "guardWeeklyIncrement": 0.2,
           "guardReactionDistribution": [
-            60,
-            20,
-            10,
-            10,
+            3,
             2,
+            1,
+            0,
+            0,
             0
           ],
           "diplomacyModifier": 0,
@@ -1181,7 +1242,6 @@
             "classic_template_pool_random_t2_stat",
             "classic_template_pool_random_t2_magic",
             "classic_template_pool_random_t3_item",
-            "classic_template_pool_random_t3_res_bank",
             "classic_template_pool_random_t3_stat",
             "classic_template_pool_random_t3_hire"
           ],
@@ -1192,7 +1252,6 @@
             "classic_template_pool_random_unguarded_t2_stat",
             "classic_template_pool_random_unguarded_t2_magic",
             "classic_template_pool_random_unguarded_t3_item",
-            "classic_template_pool_random_unguarded_t3_res_bank",
             "classic_template_pool_random_unguarded_t3_stat",
             "classic_template_pool_random_unguarded_t3_magic",
             "classic_template_pool_random_unguarded_t3_hire"
@@ -1227,8 +1286,8 @@
                 ]
               },
               "guardChance": 1,
-              "guardValue": 30000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 10000,
+              "guardWeeklyIncrement": 0.1,
               "buildingsConstructionSid": "poor_buildings_construction",
               "placement": "Uniform"
             }
@@ -1242,23 +1301,9 @@
                 ]
               },
               "to": {
-                "type": "MainObject",
+                "type": "MandatoryContent",
                 "args": [
-                  "1"
-                ]
-              }
-            },
-            {
-              "from": {
-                "type": "MainObject",
-                "args": [
-                  "1"
-                ]
-              },
-              "to": {
-                "type": "Connection",
-                "args": [
-                  "ROAD-3"
+                  "name_remote_foothold_1"
                 ]
               }
             },
@@ -1270,9 +1315,23 @@
                 ]
               },
               "to": {
-                "type": "MandatoryContent",
+                "type": "MainObject",
                 "args": [
-                  "name_remote_foothold_1"
+                  "1"
+                ]
+              }
+            },
+            {
+              "from": {
+                "type": "MainObject",
+                "args": [
+                  "0"
+                ]
+              },
+              "to": {
+                "type": "Connection",
+                "args": [
+                  "ROAD-3"
                 ]
               }
             }
@@ -1377,8 +1436,8 @@
             {
               "type": "City",
               "guardChance": 1,
-              "guardValue": 75000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 30000,
+              "guardWeeklyIncrement": 0.15,
               "buildingsConstructionSid": "rich_buildings_construction",
               "faction": {
                 "type": "FromList",
@@ -1460,11 +1519,11 @@
           "guardMultiplier": 1,
           "guardWeeklyIncrement": 0.2,
           "guardReactionDistribution": [
-            60,
-            20,
-            10,
-            10,
+            3,
             2,
+            1,
+            0,
+            0,
             0
           ],
           "diplomacyModifier": 0,
@@ -1475,7 +1534,6 @@
             "classic_template_pool_random_t2_stat",
             "classic_template_pool_random_t2_magic",
             "classic_template_pool_random_t3_item",
-            "classic_template_pool_random_t3_res_bank",
             "classic_template_pool_random_t3_stat",
             "classic_template_pool_random_t3_hire"
           ],
@@ -1486,7 +1544,6 @@
             "classic_template_pool_random_unguarded_t2_stat",
             "classic_template_pool_random_unguarded_t2_magic",
             "classic_template_pool_random_unguarded_t3_item",
-            "classic_template_pool_random_unguarded_t3_res_bank",
             "classic_template_pool_random_unguarded_t3_stat",
             "classic_template_pool_random_unguarded_t3_magic",
             "classic_template_pool_random_unguarded_t3_hire"
@@ -1521,8 +1578,8 @@
                 ]
               },
               "guardChance": 1,
-              "guardValue": 30000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 10000,
+              "guardWeeklyIncrement": 0.1,
               "buildingsConstructionSid": "poor_buildings_construction",
               "placement": "Uniform"
             }
@@ -1536,23 +1593,9 @@
                 ]
               },
               "to": {
-                "type": "MainObject",
+                "type": "MandatoryContent",
                 "args": [
-                  "1"
-                ]
-              }
-            },
-            {
-              "from": {
-                "type": "MainObject",
-                "args": [
-                  "1"
-                ]
-              },
-              "to": {
-                "type": "Connection",
-                "args": [
-                  "ROAD-4"
+                  "name_remote_foothold_1"
                 ]
               }
             },
@@ -1564,9 +1607,23 @@
                 ]
               },
               "to": {
-                "type": "MandatoryContent",
+                "type": "MainObject",
                 "args": [
-                  "name_remote_foothold_1"
+                  "1"
+                ]
+              }
+            },
+            {
+              "from": {
+                "type": "MainObject",
+                "args": [
+                  "0"
+                ]
+              },
+              "to": {
+                "type": "Connection",
+                "args": [
+                  "ROAD-4"
                 ]
               }
             }
@@ -1600,11 +1657,11 @@
           "guardMultiplier": 1,
           "guardWeeklyIncrement": 0.2,
           "guardReactionDistribution": [
-            60,
-            20,
-            10,
-            10,
+            3,
             2,
+            1,
+            0,
+            0,
             0
           ],
           "diplomacyModifier": 0,
@@ -1615,7 +1672,6 @@
             "classic_template_pool_random_t2_stat",
             "classic_template_pool_random_t2_magic",
             "classic_template_pool_random_t3_item",
-            "classic_template_pool_random_t3_res_bank",
             "classic_template_pool_random_t3_stat",
             "classic_template_pool_random_t3_hire"
           ],
@@ -1626,7 +1682,6 @@
             "classic_template_pool_random_unguarded_t2_stat",
             "classic_template_pool_random_unguarded_t2_magic",
             "classic_template_pool_random_unguarded_t3_item",
-            "classic_template_pool_random_unguarded_t3_res_bank",
             "classic_template_pool_random_unguarded_t3_stat",
             "classic_template_pool_random_unguarded_t3_magic",
             "classic_template_pool_random_unguarded_t3_hire"
@@ -1661,8 +1716,8 @@
                 ]
               },
               "guardChance": 1,
-              "guardValue": 30000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 10000,
+              "guardWeeklyIncrement": 0.1,
               "buildingsConstructionSid": "poor_buildings_construction",
               "placement": "Uniform"
             }
@@ -1676,23 +1731,9 @@
                 ]
               },
               "to": {
-                "type": "MainObject",
+                "type": "MandatoryContent",
                 "args": [
-                  "1"
-                ]
-              }
-            },
-            {
-              "from": {
-                "type": "MainObject",
-                "args": [
-                  "1"
-                ]
-              },
-              "to": {
-                "type": "Connection",
-                "args": [
-                  "ROAD-5"
+                  "name_remote_foothold_1"
                 ]
               }
             },
@@ -1704,9 +1745,23 @@
                 ]
               },
               "to": {
-                "type": "MandatoryContent",
+                "type": "MainObject",
                 "args": [
-                  "name_remote_foothold_1"
+                  "1"
+                ]
+              }
+            },
+            {
+              "from": {
+                "type": "MainObject",
+                "args": [
+                  "0"
+                ]
+              },
+              "to": {
+                "type": "Connection",
+                "args": [
+                  "ROAD-5"
                 ]
               }
             }
@@ -1811,8 +1866,8 @@
             {
               "type": "City",
               "guardChance": 1,
-              "guardValue": 75000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 30000,
+              "guardWeeklyIncrement": 0.15,
               "buildingsConstructionSid": "rich_buildings_construction",
               "faction": {
                 "type": "FromList",
@@ -1894,11 +1949,11 @@
           "guardMultiplier": 1,
           "guardWeeklyIncrement": 0.2,
           "guardReactionDistribution": [
-            60,
-            20,
-            10,
-            10,
+            3,
             2,
+            1,
+            0,
+            0,
             0
           ],
           "diplomacyModifier": 0,
@@ -1909,7 +1964,6 @@
             "classic_template_pool_random_t2_stat",
             "classic_template_pool_random_t2_magic",
             "classic_template_pool_random_t3_item",
-            "classic_template_pool_random_t3_res_bank",
             "classic_template_pool_random_t3_stat",
             "classic_template_pool_random_t3_hire"
           ],
@@ -1920,7 +1974,6 @@
             "classic_template_pool_random_unguarded_t2_stat",
             "classic_template_pool_random_unguarded_t2_magic",
             "classic_template_pool_random_unguarded_t3_item",
-            "classic_template_pool_random_unguarded_t3_res_bank",
             "classic_template_pool_random_unguarded_t3_stat",
             "classic_template_pool_random_unguarded_t3_magic",
             "classic_template_pool_random_unguarded_t3_hire"
@@ -1955,8 +2008,8 @@
                 ]
               },
               "guardChance": 1,
-              "guardValue": 30000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 10000,
+              "guardWeeklyIncrement": 0.1,
               "buildingsConstructionSid": "poor_buildings_construction",
               "placement": "Uniform"
             }
@@ -1970,23 +2023,9 @@
                 ]
               },
               "to": {
-                "type": "MainObject",
+                "type": "MandatoryContent",
                 "args": [
-                  "1"
-                ]
-              }
-            },
-            {
-              "from": {
-                "type": "MainObject",
-                "args": [
-                  "1"
-                ]
-              },
-              "to": {
-                "type": "Connection",
-                "args": [
-                  "ROAD-6"
+                  "name_remote_foothold_1"
                 ]
               }
             },
@@ -1998,9 +2037,23 @@
                 ]
               },
               "to": {
-                "type": "MandatoryContent",
+                "type": "MainObject",
                 "args": [
-                  "name_remote_foothold_1"
+                  "1"
+                ]
+              }
+            },
+            {
+              "from": {
+                "type": "MainObject",
+                "args": [
+                  "0"
+                ]
+              },
+              "to": {
+                "type": "Connection",
+                "args": [
+                  "ROAD-6"
                 ]
               }
             }
@@ -2034,11 +2087,11 @@
           "guardMultiplier": 1,
           "guardWeeklyIncrement": 0.2,
           "guardReactionDistribution": [
-            60,
-            20,
-            10,
-            10,
+            3,
             2,
+            1,
+            0,
+            0,
             0
           ],
           "diplomacyModifier": 0,
@@ -2049,7 +2102,6 @@
             "classic_template_pool_random_t2_stat",
             "classic_template_pool_random_t2_magic",
             "classic_template_pool_random_t3_item",
-            "classic_template_pool_random_t3_res_bank",
             "classic_template_pool_random_t3_stat",
             "classic_template_pool_random_t3_hire"
           ],
@@ -2060,7 +2112,6 @@
             "classic_template_pool_random_unguarded_t2_stat",
             "classic_template_pool_random_unguarded_t2_magic",
             "classic_template_pool_random_unguarded_t3_item",
-            "classic_template_pool_random_unguarded_t3_res_bank",
             "classic_template_pool_random_unguarded_t3_stat",
             "classic_template_pool_random_unguarded_t3_magic",
             "classic_template_pool_random_unguarded_t3_hire"
@@ -2095,8 +2146,8 @@
                 ]
               },
               "guardChance": 1,
-              "guardValue": 30000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 10000,
+              "guardWeeklyIncrement": 0.1,
               "buildingsConstructionSid": "poor_buildings_construction",
               "placement": "Uniform"
             }
@@ -2110,23 +2161,9 @@
                 ]
               },
               "to": {
-                "type": "MainObject",
+                "type": "MandatoryContent",
                 "args": [
-                  "1"
-                ]
-              }
-            },
-            {
-              "from": {
-                "type": "MainObject",
-                "args": [
-                  "1"
-                ]
-              },
-              "to": {
-                "type": "Connection",
-                "args": [
-                  "ROAD-7"
+                  "name_remote_foothold_1"
                 ]
               }
             },
@@ -2138,9 +2175,23 @@
                 ]
               },
               "to": {
-                "type": "MandatoryContent",
+                "type": "MainObject",
                 "args": [
-                  "name_remote_foothold_1"
+                  "1"
+                ]
+              }
+            },
+            {
+              "from": {
+                "type": "MainObject",
+                "args": [
+                  "0"
+                ]
+              },
+              "to": {
+                "type": "Connection",
+                "args": [
+                  "ROAD-7"
                 ]
               }
             }
@@ -2245,8 +2296,8 @@
             {
               "type": "City",
               "guardChance": 1,
-              "guardValue": 75000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 30000,
+              "guardWeeklyIncrement": 0.15,
               "buildingsConstructionSid": "rich_buildings_construction",
               "faction": {
                 "type": "FromList",
@@ -2328,11 +2379,11 @@
           "guardMultiplier": 1,
           "guardWeeklyIncrement": 0.2,
           "guardReactionDistribution": [
-            60,
-            20,
-            10,
-            10,
+            3,
             2,
+            1,
+            0,
+            0,
             0
           ],
           "diplomacyModifier": 0,
@@ -2343,7 +2394,6 @@
             "classic_template_pool_random_t2_stat",
             "classic_template_pool_random_t2_magic",
             "classic_template_pool_random_t3_item",
-            "classic_template_pool_random_t3_res_bank",
             "classic_template_pool_random_t3_stat",
             "classic_template_pool_random_t3_hire"
           ],
@@ -2354,7 +2404,6 @@
             "classic_template_pool_random_unguarded_t2_stat",
             "classic_template_pool_random_unguarded_t2_magic",
             "classic_template_pool_random_unguarded_t3_item",
-            "classic_template_pool_random_unguarded_t3_res_bank",
             "classic_template_pool_random_unguarded_t3_stat",
             "classic_template_pool_random_unguarded_t3_magic",
             "classic_template_pool_random_unguarded_t3_hire"
@@ -2389,8 +2438,8 @@
                 ]
               },
               "guardChance": 1,
-              "guardValue": 30000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 10000,
+              "guardWeeklyIncrement": 0.1,
               "buildingsConstructionSid": "poor_buildings_construction",
               "placement": "Uniform"
             }
@@ -2404,23 +2453,9 @@
                 ]
               },
               "to": {
-                "type": "MainObject",
+                "type": "MandatoryContent",
                 "args": [
-                  "1"
-                ]
-              }
-            },
-            {
-              "from": {
-                "type": "MainObject",
-                "args": [
-                  "1"
-                ]
-              },
-              "to": {
-                "type": "Connection",
-                "args": [
-                  "ROAD-8"
+                  "name_remote_foothold_1"
                 ]
               }
             },
@@ -2432,9 +2467,23 @@
                 ]
               },
               "to": {
-                "type": "MandatoryContent",
+                "type": "MainObject",
                 "args": [
-                  "name_remote_foothold_1"
+                  "1"
+                ]
+              }
+            },
+            {
+              "from": {
+                "type": "MainObject",
+                "args": [
+                  "0"
+                ]
+              },
+              "to": {
+                "type": "Connection",
+                "args": [
+                  "ROAD-8"
                 ]
               }
             }
@@ -2468,11 +2517,11 @@
           "guardMultiplier": 1.6,
           "guardWeeklyIncrement": 0.15,
           "guardReactionDistribution": [
+            3,
+            2,
             0,
-            10,
-            10,
-            20,
-            10,
+            0,
+            0,
             0
           ],
           "diplomacyModifier": -1,
@@ -2506,9 +2555,13 @@
             {
               "type": "City",
               "guardChance": 1,
-              "guardValue": 200000,
-              "guardWeeklyIncrement": 0.2,
+              "guardValue": 150000,
+              "guardWeeklyIncrement": 0.1,
               "buildingsConstructionSid": "rich_buildings_construction",
+              "faction": {
+                "type": "FromList",
+                "args": []
+              },
               "placement": "Center"
             }
           ],
@@ -2581,7 +2634,7 @@
           "guardZone": "BUFFER-12",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 150000,
+          "guardValue": 100000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-1"
         },
@@ -2593,7 +2646,7 @@
           "guardZone": "SPAWN-1",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 50000,
+          "guardValue": 20000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-2"
         },
@@ -2605,7 +2658,7 @@
           "guardZone": "SPAWN-2",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 50000,
+          "guardValue": 20000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-3"
         },
@@ -2617,7 +2670,7 @@
           "guardZone": "BUFFER-34",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 150000,
+          "guardValue": 100000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-4"
         },
@@ -2629,7 +2682,7 @@
           "guardZone": "SPAWN-3",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 50000,
+          "guardValue": 20000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-5"
         },
@@ -2641,7 +2694,7 @@
           "guardZone": "SPAWN-4",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 50000,
+          "guardValue": 20000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-6"
         },
@@ -2653,7 +2706,7 @@
           "guardZone": "BUFFER-56",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 150000,
+          "guardValue": 100000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-7"
         },
@@ -2665,7 +2718,7 @@
           "guardZone": "SPAWN-5",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 50000,
+          "guardValue": 20000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-8"
         },
@@ -2677,7 +2730,7 @@
           "guardZone": "SPAWN-6",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 50000,
+          "guardValue": 20000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-9"
         },
@@ -2689,7 +2742,7 @@
           "guardZone": "BUFFER-78",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 150000,
+          "guardValue": 100000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-10"
         },
@@ -2701,7 +2754,7 @@
           "guardZone": "SPAWN-7",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 50000,
+          "guardValue": 20000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-11"
         },
@@ -2713,7 +2766,7 @@
           "guardZone": "SPAWN-8",
           "guardEscape": false,
           "simTurnSquad": true,
-          "guardValue": 50000,
+          "guardValue": 20000,
           "guardWeeklyIncrement": 0.2,
           "guardMatchGroup": "manual_guard_conn-12"
         }

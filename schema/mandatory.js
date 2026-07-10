@@ -8,6 +8,14 @@ const mandatorySpawn = {
     { includeLists: ['content_list_building_random_hires_low_tier'] },
     { includeLists: ['content_list_building_random_hires_low_tier'] },
     { includeLists: ['content_list_building_random_hires_low_tier'] },
+    { sid: 'black_tower' },
+    { sid: 'black_tower' },
+    {
+      sid: 'fountain',
+      rules: [{ type: 'Crossroads', args: [], targetMin: 0.1, targetMax: 0.2, weight: 1 }],
+    },
+    // { sid: 'town_gate' },
+    { sid: 'remote_foothold' },
     {
       sid: 'watchtower', // Unlocks fog of war for big space
       road: false,

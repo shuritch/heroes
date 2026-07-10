@@ -1,4 +1,4 @@
-import { sideName, roadName, BUFFER_CITY_GUARD } from '../constants.js';
+import { sideName, sideRoadName, SIDE_CITY_GUARD, SIDE_CITY_GUARD_RATE } from '../constants.js';
 import { GUARDED_TREASURE_SIDE, GUARDED_TREASURE_PA_SIDE, UNGUARDED_TREASURE_SIDE, UNGUARDED_TREASURE_PA_SIDE } from '../constants.js';
 
 export const generateSide = (firstPlayerGroup, secondPlayerGroup) => ({
@@ -14,7 +14,8 @@ export const generateSide = (firstPlayerGroup, secondPlayerGroup) => ({
   guardRandomization: 0.05,
   guardMultiplier: 1.2,
   guardWeeklyIncrement: 0.2,
-  guardReactionDistribution: [0, 10, 10, 20, 10, 0],
+  guardReactionDistribution: [2, 2, 1, 1, 0, 0],
+  // guardReactionDistribution: [0, 10, 10, 20, 10, 0],
   diplomacyModifier: -0.5,
 
   guardedContentPool: [
@@ -52,8 +53,8 @@ export const generateSide = (firstPlayerGroup, secondPlayerGroup) => ({
     {
       type: 'City',
       guardChance: 1,
-      guardValue: BUFFER_CITY_GUARD,
-      guardWeeklyIncrement: 0.2,
+      guardValue: SIDE_CITY_GUARD,
+      guardWeeklyIncrement: SIDE_CITY_GUARD_RATE,
       buildingsConstructionSid: 'rich_buildings_construction',
       faction: { type: 'FromList', args: [] },
       placement: 'Center',
@@ -61,8 +62,8 @@ export const generateSide = (firstPlayerGroup, secondPlayerGroup) => ({
   ],
 
   roads: [
-    { from: { type: 'MainObject', args: ['0'] }, to: { type: 'Connection', args: [roadName(firstPlayerGroup)] } },
-    { from: { type: 'MainObject', args: ['0'] }, to: { type: 'Connection', args: [roadName(secondPlayerGroup)] } },
-    { from: { type: 'MainObject', args: ['0'] }, to: { type: 'Connection', args: [roadName(`${firstPlayerGroup}${secondPlayerGroup}`)] } },
+    { from: { type: 'MainObject', args: ['0'] }, to: { type: 'Connection', args: [sideRoadName(firstPlayerGroup)] } },
+    { from: { type: 'MainObject', args: ['0'] }, to: { type: 'Connection', args: [sideRoadName(secondPlayerGroup)] } },
+    { from: { type: 'MainObject', args: ['0'] }, to: { type: 'Connection', args: [sideRoadName(`${firstPlayerGroup}${secondPlayerGroup}`)] } },
   ],
 });

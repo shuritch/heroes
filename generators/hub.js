@@ -1,4 +1,4 @@
-import { HUB_NAME, roadName, HUB_CITY_GUARD } from '../constants.js';
+import { HUB_NAME, roadName, HUB_CITY_GUARD, HUB_CITY_GUARD_RATE } from '../constants.js';
 import { GUARDED_TREASURE_HUB, GUARDED_TREASURE_PA_HUB, UNGUARDED_TREASURE_HUB, UNGUARDED_TREASURE_PA_HUB } from '../constants.js';
 
 export const generateHub = (buffers) => ({
@@ -14,7 +14,8 @@ export const generateHub = (buffers) => ({
   guardRandomization: 0.05,
   guardMultiplier: 1.6,
   guardWeeklyIncrement: 0.15,
-  guardReactionDistribution: [0, 10, 10, 20, 10, 0],
+  // guardReactionDistribution: [0, 10, 10, 20, 10, 0],
+  guardReactionDistribution: [3, 2, 0, 0, 0, 0],
   diplomacyModifier: -1,
 
   guardedContentPool: [
@@ -41,7 +42,7 @@ export const generateHub = (buffers) => ({
       type: 'City',
       guardChance: 1.0,
       guardValue: HUB_CITY_GUARD,
-      guardWeeklyIncrement: 0.2,
+      guardWeeklyIncrement: HUB_CITY_GUARD_RATE,
       buildingsConstructionSid: 'rich_buildings_construction',
       faction: { type: 'FromList', args: [] },
       placement: 'Center',

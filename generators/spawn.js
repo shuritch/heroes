@@ -1,4 +1,4 @@
-import { HUB_NAME, roadName, spawnName } from '../constants.js';
+import { HUB_NAME, roadName, spawnName, SPAWN_CITY_GUARD, SPAWN_CITY_GUARD_RATE } from '../constants.js';
 import { GUARDED_TREASURE_SPAWN, GUARDED_TREASURE_PA_SPAWN, UNGUARDED_TREASURE_SPAWN, UNGUARDED_TREASURE_PA_SPAWN } from '../constants.js';
 
 export const generateSpawn = (playerIndex) => ({
@@ -14,7 +14,8 @@ export const generateSpawn = (playerIndex) => ({
   guardRandomization: 0.05,
   guardMultiplier: 1,
   guardWeeklyIncrement: 0.2,
-  guardReactionDistribution: [60, 20, 10, 10, 2, 0],
+  // guardReactionDistribution: [60, 20, 10, 10, 2, 0],
+  guardReactionDistribution: [3, 2, 1, 0, 0, 0],
   diplomacyModifier: 0,
 
   guardedContentPool: [
@@ -24,7 +25,6 @@ export const generateSpawn = (playerIndex) => ({
     'classic_template_pool_random_t2_stat',
     'classic_template_pool_random_t2_magic',
     'classic_template_pool_random_t3_item',
-    'classic_template_pool_random_t3_res_bank',
     'classic_template_pool_random_t3_stat',
     'classic_template_pool_random_t3_hire',
   ],
@@ -35,7 +35,6 @@ export const generateSpawn = (playerIndex) => ({
     'classic_template_pool_random_unguarded_t2_stat',
     'classic_template_pool_random_unguarded_t2_magic',
     'classic_template_pool_random_unguarded_t3_item',
-    'classic_template_pool_random_unguarded_t3_res_bank',
     'classic_template_pool_random_unguarded_t3_stat',
     'classic_template_pool_random_unguarded_t3_magic',
     'classic_template_pool_random_unguarded_t3_hire',
@@ -56,21 +55,20 @@ export const generateSpawn = (playerIndex) => ({
       type: 'Spawn',
       spawn: `Player${playerIndex}`,
       placement: 'Uniform',
-      // placementArgs: ['true', '0.7', '0'],
     },
     {
       type: 'City',
       faction: { type: 'Match', args: ['0'] },
       guardChance: 1,
-      guardValue: 30000, // TODO
-      guardWeeklyIncrement: 0.2,
+      guardValue: SPAWN_CITY_GUARD,
+      guardWeeklyIncrement: SPAWN_CITY_GUARD_RATE,
       buildingsConstructionSid: 'poor_buildings_construction',
       placement: 'Uniform',
-      // placementArgs: ['false', '-0.8', '3'],
     },
   ],
   roads: [
+    { from: { type: 'MainObject', args: ['0'] }, to: { type: 'MandatoryContent', args: ['name_remote_foothold_1'] } },
     { from: { type: 'MainObject', args: ['0'] }, to: { type: 'MainObject', args: ['1'] } },
-    { from: { type: 'MainObject', args: ['1'] }, to: { type: 'Connection', args: [roadName(playerIndex)] } },
+    { from: { type: 'MainObject', args: ['0'] }, to: { type: 'Connection', args: [roadName(playerIndex)] } },
   ],
 });

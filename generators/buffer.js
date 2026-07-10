@@ -1,4 +1,4 @@
-import { bufferName, roadName, BUFFER_CITY_GUARD } from '../constants.js';
+import { bufferName, roadName, BUFFER_CITY_GUARD, BUFFER_CITY_GUARD_RATE } from '../constants.js';
 import { GUARDED_TREASURE_BUFFER, GUARDED_TREASURE_PA_BUFFER, UNGUARDED_TREASURE_BUFFER, UNGUARDED_TREASURE_PA_BUFFER } from '../constants.js';
 
 export const generateBuffer = (firstPlayerIndex, secondPlayerIndex) => ({
@@ -14,6 +14,7 @@ export const generateBuffer = (firstPlayerIndex, secondPlayerIndex) => ({
   guardRandomization: 0.05,
   guardMultiplier: 1.2,
   guardWeeklyIncrement: 0.2,
+  // guardReactionDistribution: [0, 10, 10, 20, 10, 0],
   guardReactionDistribution: [2, 2, 1, 1, 0, 0],
   diplomacyModifier: -0.5,
 
@@ -65,7 +66,7 @@ export const generateBuffer = (firstPlayerIndex, secondPlayerIndex) => ({
       type: 'City',
       guardChance: 1,
       guardValue: BUFFER_CITY_GUARD,
-      guardWeeklyIncrement: 0.2,
+      guardWeeklyIncrement: BUFFER_CITY_GUARD_RATE,
       buildingsConstructionSid: 'rich_buildings_construction',
       faction: { type: 'FromList', args: [] },
       placement: 'Center',

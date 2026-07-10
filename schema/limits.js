@@ -11,11 +11,13 @@ const limitsSpawn = {
 
     { sid: 'beer_fountain', maxCount: 1 },
     { sid: 'quixs_path', maxCount: 1 },
-    { sid: 'mysterious_stone', maxCount: 1 },
+    { sid: 'mysterious_stone', maxCount: 0 },
+    { sid: 'gardener', maxCount: 1 },
     { sid: 'pile_of_books', maxCount: 1 },
     { sid: 'stables', maxCount: 0 },
 
     { sid: 'crystal_trail', maxCount: 1 },
+    { sid: 'black_tower', maxCount: 4 },
     { sid: 'tear_of_truth', maxCount: 0 },
     { sid: 'fountain', maxCount: 1 },
     { sid: 'fountain_2', maxCount: 1 },
@@ -23,6 +25,7 @@ const limitsSpawn = {
     { sid: 'huntsmans_camp', maxCount: 1 },
 
     { sid: 'market', maxCount: 0 },
+    { sid: 'tavern', maxCount: 0 },
     { sid: 'forge', maxCount: 0 },
     { sid: 'celestial_sphere', maxCount: 1 },
     { sid: 'arena', maxCount: 0 },
